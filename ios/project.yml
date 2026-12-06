@@ -1,0 +1,100 @@
+name: MetaClaude
+options:
+  bundleIdPrefix: com.daksheshkaki
+  deploymentTarget:
+    iOS: "17.2"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+packages:
+  MetaWearablesDAT:
+    url: https://github.com/facebook/meta-wearables-dat-ios
+    exactVersion: 1.0.1
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: 78978HS7HB
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  MetaClaude:
+    type: application
+    platform: iOS
+    sources:
+      - path: MetaClaude
+    info:
+      path: MetaClaude/Info.plist
+      properties:
+        CFBundleDisplayName: MetaClaude
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiredDeviceCapabilities: [arm64]
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [metaclaude]
+        MWDAT:
+          AppLinkURLScheme: "metaclaude://"
+          MetaAppID: $(META_APP_ID)
+          ClientToken: $(CLIENT_TOKEN)
+          TeamID: $(DEVELOPMENT_TEAM)
+        UIBackgroundModes: [processing, bluetooth-central, bluetooth-peripheral, external-accessory, audio]
+        UISupportedExternalAccessoryProtocols: [com.meta.ar.wearable]
+        NSBluetoothAlwaysUsageDescription: Needed to connect to Meta AI Glasses
+        NSBluetoothPeripheralUsageDescription: Needed to connect to Meta AI Glasses
+        NSLocalNetworkUsageDescription: Lets MetaClaude connect to your glasses over Wi-Fi and reach the MetaClaude backend on your Mac.
+        NSBonjourServices: [_bonjour._tcp]
+        NSCameraUsageDescription: Debug builds can use the phone camera as a simulated glasses feed.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        MCDefaultBackendURL: $(MC_BACKEND_URL)
+        MCDefaultBackendToken: $(MC_BACKEND_TOKEN)
+        MCDevBackendURL: $(MC_DEV_BACKEND_URL)
+        MCDevBackendToken: $(MC_DEV_BACKEND_TOKEN)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daksheshkaki.metaclaude
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - package: MetaWearablesDAT
+        product: MWDATCore
+      - package: MetaWearablesDAT
+        product: MWDATCamera
+      - package: MetaWearablesDAT
+        product: MWDATInputs
+      - package: MetaWearablesDAT
+        product: MWDATMockDevice
+  MetaClaudeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: MetaClaudeTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.daksheshkaki.metaclaude.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/MetaClaude.app/MetaClaude
+        BUNDLE_LOADER: $(TEST_HOST)
+    dependencies:
+      - target: MetaClaude
+      - package: MetaWearablesDAT
+        product: MWDATMockDevice
+schemes:
+  MetaClaude:
+    build:
+      targets:
+        MetaClaude: all
+        MetaClaudeTests: [test]
+    test:
+      targets: [MetaClaudeTests]
+      gatherCoverageData: false

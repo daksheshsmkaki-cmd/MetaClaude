@@ -1,0 +1,19 @@
+# Alternative host: Render Blueprint (requires the repo on GitHub). Starter plan avoids free-tier spin-down.
+services:
+  - type: web
+    name: metaclaude-backend
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: APP_AUTH_TOKEN
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-opus-5-5
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ALLOW_MOCK_FALLBACK
+        value: "false"

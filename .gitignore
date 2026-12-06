@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+**/Config/Secrets.xcconfig
+
+# Node
+node_modules/
+dist/
+
+# Xcode / Swift
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.swiftpm/
+*.xcresult
+*.ipa
+*.dSYM.zip
+
+# macOS
+.DS_Store
+captures-from-iphone/
+
+# Local session settings, diagnostic logs, and private captures
+.claude/
+*.log
+**/Documents/Captures/
+**/Documents/Logs/

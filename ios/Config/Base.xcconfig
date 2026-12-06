@@ -1,0 +1,12 @@
+// Shared build settings. Developer Mode needs no Meta credentials, so META_APP_ID
+// stays unset and the SDK skips attestation.
+META_APP_ID =
+CLIENT_TOKEN =
+MC_BACKEND_URL =
+MC_BACKEND_TOKEN =
+MC_DEV_BACKEND_URL =
+MC_DEV_BACKEND_TOKEN =
+
+// Optional, git-ignored: seeds the backend URL/app token on first launch.
+// Copy Secrets.xcconfig.example to Secrets.xcconfig.
+#include? "Secrets.xcconfig"
